@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # PDF QA API Service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pdf-qa-api
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=PDF QA API
+      - APP_VERSION=1.0.0
+      - DEBUG=False
+      - HOST=0.0.0.0
+      - PORT=8000
+      - UPLOAD_DIR=/app/uploads
+      - VECTOR_DB_PATH=/app/data/chromadb
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=mistral
+      - ENABLE_CACHE=True
+    volumes:
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+    depends_on:
+      - ollama
+    networks:
+      - pdf-qa-network
+    restart: unless-stopped
+
+  # Ollama Service for Local LLM
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-service
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - pdf-qa-network
+    restart: unless-stopped
+    # Pull model on startup (uncomment and modify as needed)
+    # command: >
+    #   sh -c "ollama serve & 
+    #          sleep 5 && 
+    #          ollama pull llama2 && 
+    #          wait"
+
+volumes:
+  ollama-data:
+    driver: local
+
+networks:
+  pdf-qa-network:
+    driver: bridge

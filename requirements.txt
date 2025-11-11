@@ -1,0 +1,37 @@
+# FastAPI and Web Server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# LangChain and LLM
+langchain==0.1.0
+langchain-community==0.0.10
+
+# Local LLM Support - Ollama
+ollama==0.3.3
+
+# Vector Store
+chromadb==0.4.22
+sentence-transformers==2.7.0
+huggingface-hub==0.26.0
+transformers>=4.30.0
+
+# PDF Processing
+PyMuPDF==1.23.8
+pdfminer.six==20221105
+
+# Utilities
+python-dotenv==1.0.0
+pydantic==2.5.2
+pydantic-settings==2.1.0
+requests>=2.31.0
+
+# Type hints
+typing-extensions==4.9.0
+
+# Async support
+aiofiles==23.2.1
+
+# Testing (optional)
+pytest==7.4.3
+httpx==0.25.2
